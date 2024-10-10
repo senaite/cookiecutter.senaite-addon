@@ -36,6 +36,6 @@ nav:
   - Home: README.md
   - Docs:
     - Create JSON API endpoints: src/senaite/starter/jsonapi/README.md
-    - Custom IMPRESS Reports: src/senaite/starter/browser/impress/README.md
+    - Custom IMPRESS Reports: src/senaite/starter/impress/README.md
   - License: LICENSE.md
   - Changes: CHANGES.md

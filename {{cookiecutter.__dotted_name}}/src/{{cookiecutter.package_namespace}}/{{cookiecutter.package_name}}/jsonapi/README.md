@@ -3,6 +3,20 @@
 This guide explains how you can extend the [SENAITE JSON API](https://github.com/senaite/senaite.jsonapi)
 with your own logic and endpoints to interface external applications with SENAITE.
 
+
+## Package overview
+
+The `{{cookiecutter.__dotted_name}}.jsonapi` package contains the following contents:
+
+``` shell
+{{cookiecutter.__dotted_name}}.jsonapi
+├── README.md
+├── __init__.py
+├── configure.zcml
+└── version.py
+```
+
+
 ## Version Route
 
 The custom version route returns the `version`, `date`, `license` and
@@ -13,8 +27,6 @@ The custom version route returns the `version`, `date`, `license` and
 >>> response.get("version")
 u'{{cookiecutter.version}}'
 ```
-
-::: src.{{cookiecutter.__dotted_name}}.jsonapi.version.version
 
 
 ## Registering a new API endpoint
@@ -131,11 +143,11 @@ def search_client_samples(client, **kw):
 
 ```
 
-## Further Information
+## Further Information and References
 
 Please check out the official documentation page or the code repository for any further information.
 
 
 - [SENAITE JSON API Online Documentation](https://senaitejsonapi.readthedocs.io/en/latest)
 - [SENAITE JSON API GitHub Code Repository](https://github.com/senaite/senaite.jsonapi)
-- [SENAITE Community Site](https://community.senaite.com)
+- [Ask questions on SENAITE Community Site](https://community.senaite.com)
