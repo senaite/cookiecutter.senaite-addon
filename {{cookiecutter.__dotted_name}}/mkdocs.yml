@@ -1,7 +1,7 @@
 site_name: {{cookiecutter.project_name}}
 
 theme:
-  name: material
+  name: material  # https://squidfunk.github.io/mkdocs-material
   palette:
     primary: white
   features:
@@ -25,11 +25,12 @@ markdown_extensions:
 
 plugins:
   - search
-  - simple
+  - simple  # https://www.althack.dev/mkdocs-simple-plugin
   - offline
-  - pdf-export:
-      combined: true
-      combined_output_path: pdf/{{cookiecutter.__dotted_name}}.pdf
+  - mkdocstrings  # https://github.com/mkdocstrings/mkdocstrings
+  # - pdf-export:  # https://github.com/zhaoterryy/mkdocs-pdf-export-plugin
+  #     combined: true
+  #     combined_output_path: pdf/{{cookiecutter.__dotted_name}}.pdf
 
 nav:
   - Home: README.md
