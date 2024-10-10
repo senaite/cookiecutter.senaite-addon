@@ -14,6 +14,8 @@ The custom version route returns the `version`, `date`, `license` and
 u'{{cookiecutter.version}}'
 ```
 
+::: src.{{cookiecutter.__dotted_name}}.jsonapi.version.version
+
 
 ## Registering a new API endpoint
 
