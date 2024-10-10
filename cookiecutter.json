@@ -2,7 +2,7 @@
     "project_name": "SENAITE Starter",
     "package_namespace": "senaite",
     "package_name": "starter",
-    "short_description": "Senaite Starter Package",
+    "short_description": "An installable SENAITE LIMS extension for individual customization purposes",
     "version": "1.0.0",
     "license": "GPLv2",
     "author_name": "Ramon Bartl",

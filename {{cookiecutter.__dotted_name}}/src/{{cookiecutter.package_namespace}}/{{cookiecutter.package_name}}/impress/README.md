@@ -40,7 +40,7 @@ SENAITE allows to register custom reports from external packages without
 changing the core codebase.
 
 
-### Single vs. Multi Reports
+## Single vs. Multi Reports
 
 SENAITE IMPRESS distinguishes between multi- and single reports. A multi report
 prints the results of multiple samples below the results of the first (primary)
@@ -50,7 +50,7 @@ A multi report is identified by its file name that either starts or end with the
 word "multi". All other reports are considered single reports.
 
 
-### Report templates
+## Report templates
 
 The main report templates are located in the `reports` folder, that is
 registered via `configure.zcml`:
@@ -139,7 +139,7 @@ Section templates are fetched from the "Controller" view (`view`) (1), e.g.:
   <tal:t replace="structure python:view.render_header(context, **options)" />
 ```
 
-# Report controllers
+## Report controllers
 
 There are separate report controllers registered for multi- and single templates.
 They are located in the `reportview` module and are registered as [Multi Adpaters](https://zopecomponent.readthedocs.io/en/latest/narr.html#adapters) in the `configure.zcml`:
