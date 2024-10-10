@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layers>
+
+  <!-- Remove Browser Layer -->
+  <layer
+      name="{{cookiecutter.__dotted_name}}"
+      interface="{{cookiecutter.__dotted_name}}.interfaces.{{cookiecutter.__layer_iface}}"
+      remove="True" />
+
+</layers>

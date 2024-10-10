@@ -1,0 +1,5 @@
+cookiecutter
+mkdocs
+mkdocs-simple-plugin
+mkdocs-with-pdf
+mkdocs-material

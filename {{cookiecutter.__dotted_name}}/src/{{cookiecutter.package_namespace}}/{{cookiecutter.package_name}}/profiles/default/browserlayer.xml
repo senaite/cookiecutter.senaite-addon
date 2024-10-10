@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<layers>
+
+  <!-- Register Browser Layer -->
+  <layer
+      name="{{cookiecutter.__dotted_name}}"
+      interface="{{cookiecutter.__layer_iface_import}}"/>
+
+</layers>

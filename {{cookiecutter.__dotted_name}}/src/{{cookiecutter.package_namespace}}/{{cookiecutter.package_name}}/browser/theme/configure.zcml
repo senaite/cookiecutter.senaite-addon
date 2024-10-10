@@ -1,0 +1,9 @@
+<configure xmlns="http://namespaces.zope.org/zope">
+
+  <subscriber
+    for="senaite.core.browser.globals.interfaces.ISenaiteTheme
+         {{cookiecutter.__layer_iface_import}}"
+    provides="senaite.core.browser.globals.interfaces.IIconProvider"
+    factory=".icons.IconProvider" />
+
+</configure>

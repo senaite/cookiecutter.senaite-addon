@@ -1,0 +1,42 @@
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:five="http://namespaces.zope.org/five"
+    xmlns:i18n="http://namespaces.zope.org/i18n"
+    xmlns:browser="http://namespaces.zope.org/browser"
+    xmlns:genericsetup="http://namespaces.zope.org/genericsetup">
+
+  <five:registerPackage package="." initialize=".initialize"/>
+
+  <!--  NB: We override senaite and plone translations.
+            Therefore, we have to ensure that this packages' zcml is loaded
+            before the others. -->
+  <i18n:registerTranslations directory="locales"/>
+
+  <!-- Package includes -->
+  <include package=".browser" />
+  <include package=".jsonapi" />
+
+  <!-- Default Profile -->
+  <genericsetup:registerProfile
+      name="default"
+      title="{{cookiecutter.__dotted_name}}"
+      description="Install {{cookiecutter.__dotted_name}}"
+      directory="profiles/default"
+      provides="Products.GenericSetup.interfaces.EXTENSION"/>
+
+  <!-- Uninstall Profile -->
+  <genericsetup:registerProfile
+      name="uninstall"
+      title="{{cookiecutter.__dotted_name}}"
+      description="Uninstall {{cookiecutter.__dotted_name}}"
+      directory="profiles/uninstall"
+      provides="Products.GenericSetup.interfaces.EXTENSION"/>
+
+  <!-- Setup handler -->
+  <genericsetup:importStep
+      name="{{cookiecutter.__dotted_name}}.install"
+      title="{{cookiecutter.__dotted_name}}: Run Setuphandler"
+      description="Install {{cookiecutter.__dotted_name}}"
+      handler="{{cookiecutter.__dotted_name}}.setuphandlers.install"/>
+
+</configure>
