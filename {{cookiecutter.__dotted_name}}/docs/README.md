@@ -193,6 +193,9 @@ $ pip install -r documentation-requirements.txt
 - [mkdocs_material](https://squidfunk.github.io/mkdocs-material/getting-started)
   Documentation theme and additional and more.
 
+- [mkdocstrings](https://github.com/mkdocstrings/mkdocstrings)
+  Automatic documentation from sources
+
 
 ### Helpful Commands
 

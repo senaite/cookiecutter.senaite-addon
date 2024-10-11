@@ -25,9 +25,10 @@ markdown_extensions:
 
 plugins:
   - search
-  - simple
+  - simple:
+      folders: ["src/{{cookiecutter.package_namespace}}/**"]
   - offline
-  - mkdocstrings  # https://github.com/mkdocstrings/mkdocstrings
+  - mkdocstrings
   # - pdf-export:  # https://github.com/zhaoterryy/mkdocs-pdf-export-plugin
   #     combined: true
   #     combined_output_path: pdf/{{cookiecutter.__dotted_name}}.pdf
