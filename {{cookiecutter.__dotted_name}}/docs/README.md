@@ -94,14 +94,29 @@ Run your new installed SENAITE instance in foreground mode:
 $ bin/instance fg
 ```
 
-This will start up a single SENAITE instance
+This will start up a single SENAITE instance on http://localhost:8080:
+
+``` shell
+...
+2024-10-11 10:51:06,987 INFO    [Zope:45][MainThread] Ready to handle requests
+Starting server in PID 4481.
+Serving on http://localhost:8080
+```
 
 !!! tip
 
-    Hit `Ctrl+c` to stop the server
+    You can hit `Ctrl+c` to stop the server
 
 
-## Building the contained documentation gg
+Opening this page will allow you to create a new SENAITE site in the database.
+
+
+!!! note
+
+    Please install `{{cookiecutter.__dotted_name}}` via the [SENAITE Add-on controlpanel](http://localhost:8080/senaite/@@overview-controlpanel)
+
+
+## Build the documentation
 
 The documentation for this package is created with [mkdocs.org](https://www.mkdocs.org).
 
@@ -109,7 +124,10 @@ The documentation for this package is created with [mkdocs.org](https://www.mkdo
 ### Used Plugins
 
 - [mkdocs_simple_plugin](https://www.althack.dev/mkdocs-simple-plugin/latest/mkdocs_simple_plugin/plugin)
-  Used to fetch the `README.md` files inside the codebase packages.
+  Used to fetch the documentation files located in the codebase.
+
+- [mkdocs_material](https://squidfunk.github.io/mkdocs-material/getting-started)
+  Documentation theme and additional and more.
 
 
 ### Setup procedure

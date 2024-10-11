@@ -36,13 +36,22 @@ The `{{cookiecutter.__dotted_name}}.impress` package contains the following cont
 
 ## Introduction
 
-SENAITE allows to register custom reports from external packages without
-changing the core codebase.
+SENAITE allows to register custom reports from an external package without the
+need to change the core codebase.
+
+!!! info
+
+    The current package ships already with a boilerplate for a multi- and a single report in the `reports` folder.
+
+
+!!! note
+
+    Remember to activate your custom reports via the [SENAITE Impress Controlpanel](http://localhost:8080/senaite/@@impress-controlpanel) after you installed this packgage in the [SENAITE Add-on Controlpanel](http://localhost:8080/senaite/prefs_install_products_form)
 
 
 ## Single vs. Multi Reports
 
-SENAITE IMPRESS distinguishes between multi- and single reports. A multi report
+SENAITE distinguishes between multi- and single reports. A multi report
 prints the results of multiple samples below the results of the first (primary)
 sample in one PDF, while a single report generates a new PDF for each sample.
 
@@ -62,7 +71,7 @@ registered via `configure.zcml`:
     xmlns:plone="http://namespaces.plone.org/plone">
 
   <include package="plone.resource" file="meta.zcml"/>
-  
+
   ...
 
   <plone:static
@@ -74,7 +83,7 @@ registered via `configure.zcml`:
 ```
 
 Report templates are written in the [Zope Page Template](https://zope.readthedocs.io/en/latest/zopebook/ZPT.html)
-language and act as the "View" in an [Model–view–controller (MVC)](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller) design pattern. 
+language and act as the "View" in an [Model–view–controller (MVC)](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller) design pattern.
 
 Each report is divided into multiple sections that are located in the
 `templates` folder, e.g. `templates/header.pt`, `templates/summary.pt`,
@@ -149,7 +158,7 @@ They are located in the `reportview` module and are registered as [Multi Adpater
     xmlns="http://namespaces.zope.org/zope"
     xmlns:browser="http://namespaces.zope.org/browser"
     xmlns:plone="http://namespaces.plone.org/plone">
-    
+
 
   <!-- Context aware report controller for Single Reports -->
   <adapter
@@ -166,7 +175,7 @@ They are located in the `reportview` module and are registered as [Multi Adpater
       factory=".reportview.MultiReportView"
       provides="senaite.impress.interfaces.IMultiReportView"
       permission="zope2.View"/>
-      
+
   ...
 
 </configure>
@@ -213,7 +222,8 @@ This allows the template designer to access the required data from the database 
 
 ## Development cycle
 
-To develop a new report, the SENAITE server should be run in foreground (debug) mode to avoid caching of the page templates.
+To develop a new report, the SENAITE server should be run in foreground (debug)
+mode to avoid caching of the page templates.
 
 
 
