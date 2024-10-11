@@ -19,7 +19,7 @@ $ unzip {{cookiecutter.__dotted_name}}-{{cookiecutter.version}}.zip
 $ cd {{cookiecutter.__dotted_name}}-{{cookiecutter.version}}
 ```
 
-## Prepare a Python 2.x virtual environemnt
+### Prepare a Python 2.x virtual environemnt
 
 Prepare a Python 2.7 [virtualenv](https://virtualenv.pypa.io/en/latest):
 
@@ -53,7 +53,7 @@ $ which python
 ./python2.7/bin/python
 ```
 
-## Install required Python dependencies
+### Install required Python dependencies
 
 Install the dependencies
 
@@ -61,7 +61,7 @@ Install the dependencies
 $ pip install -r requirements.txt
 ```
 
-## Install system dependencies
+### Install system dependencies
 
 SENAITE depends on several libraries that need to be installed on your system.
 
@@ -75,7 +75,7 @@ $ sudo apt install zlib1g zlib1g-dev
 ```
 
 
-## Run Buildout
+### Run Buildout
 
 ```shell
 $ which buildout
@@ -85,7 +85,7 @@ $ buildout -c buildout.cfg
 ```
 
 
-## Start your SENAITE instance and install {{cookiecutter.project_name}}
+### Start your SENAITE instance and install {{cookiecutter.project_name}}
 
 Run your new installed SENAITE instance in foreground mode:
 
@@ -116,7 +116,7 @@ Opening this page will allow you to create a new SENAITE site in the database.
     Please install `{{cookiecutter.__dotted_name}}` via the [SENAITE Add-on controlpanel](http://localhost:8080/senaite/@@overview-controlpanel)
 
 
-## Build the documentation
+## How to build the documentation?
 
 The documentation for this package is created with [mkdocs.org](https://www.mkdocs.org).
 
