@@ -116,6 +116,25 @@ Opening this page will allow you to create a new SENAITE site in the database.
     Please install `{{cookiecutter.__dotted_name}}` via the [SENAITE Add-on controlpanel](http://localhost:8080/senaite/@@overview-controlpanel)
 
 
+### Run the contained tests
+
+The add-on ships with a testing infrastructure to run automated tests.
+
+You can run the tests from with the buildout directory:
+
+```shell
+$ bin/test
+...
+  Ran 6 tests with 0 failures, 0 errors, 0 skipped in 2.003 seconds.
+Tearing down left over layers:
+  Tear down senaite.starter.tests.base.senaite.starter:SimpleTesting in 0.000 seconds.
+  Tear down senaite.starter.tests.base.SimpleTestLayer in 0.009 seconds.
+  Tear down plone.app.testing.layers.PloneFixture in 0.061 seconds.
+  Tear down plone.testing.zope.Startup in 0.005 seconds.
+  Tear down plone.testing.zca.LayerCleanup in 0.001 seconds.
+```
+
+
 ## How to build the documentation?
 
 The documentation for this package is created with [mkdocs.org](https://www.mkdocs.org).

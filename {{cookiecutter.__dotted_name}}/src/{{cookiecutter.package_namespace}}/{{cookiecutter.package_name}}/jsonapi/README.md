@@ -26,6 +26,7 @@ The custom version route returns the `version`, `date`, `license` and
 >>> response = self.get_json("{{cookiecutter.__dotted_name}}/version")
 >>> response.get("version")
 u'{{cookiecutter.version}}'
+
 ```
 
 
