@@ -121,6 +121,32 @@ Opening this page will allow you to create a new SENAITE site in the database.
 The documentation for this package is created with [mkdocs.org](https://www.mkdocs.org).
 
 
+### Requirements
+
+A Python 3.x environment is required to run `mkdocs`:
+
+``` shell
+$ python3
+Python 3.12.6 (main, Sep  6 2024, 19:03:47) [Clang 15.0.0 (clang-1500.3.9.4)] on darwin
+Type "help", "copyright", "credits" or "license" for more information.
+>>>
+```
+
+### Setup procedure
+
+We install `mkdocs` in a Python 3.x virtual environment:
+
+``` shell
+$ virtualenv -p python3 python3.12
+$ source python3.12/bin/activate
+```
+
+Afterwards, we can intsall the `document-requirements.txt` to fetch all required packages:
+
+``` shell
+$ pip install -r documentation-requirements.txt
+```
+
 ### Used Plugins
 
 - [mkdocs_simple_plugin](https://www.althack.dev/mkdocs-simple-plugin/latest/mkdocs_simple_plugin/plugin)
@@ -128,15 +154,7 @@ The documentation for this package is created with [mkdocs.org](https://www.mkdo
 
 - [mkdocs_material](https://squidfunk.github.io/mkdocs-material/getting-started)
   Documentation theme and additional and more.
-
-
-### Setup procedure
-
-Install mkdocs in a Python 3.x environment
-
-``` shell
-pip install -r docs-requirements.txt
-```
+  
 
 ### Helpful Commands
 
