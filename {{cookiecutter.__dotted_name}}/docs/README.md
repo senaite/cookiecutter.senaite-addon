@@ -40,7 +40,6 @@ $ virtualenv python2.7
     Also read [this upgrade guide](https://github.com/senaite/senaite.core/blob/2.x/P8_UPGRADE_GUIDE.md) for our further plans to make SENAITE 3.x fully compatible with Python 3.
 
 
-
 Activate the virtual environment:
 
 ``` shell
@@ -116,6 +115,26 @@ Opening this page will allow you to create a new SENAITE site in the database.
     Please install `{{cookiecutter.__dotted_name}}` via the [SENAITE Add-on controlpanel](http://localhost:8080/senaite/@@overview-controlpanel)
 
 
+## How to setup the development version SENAITE LIMS
+
+To test the compatibility of {{cookiecutter.__dotted_name}} with the latest
+SENAITE sources, you can run the `development.cfg` configuration:
+
+```shell
+$ which buildout
+{{cookiecutter.__dotted_name}}-{{cookiecutter.version}}/python2.7/bin/buildout
+
+$ buildout -c development.cfg
+```
+
+This will checkout the source distributions via [Git](https://git-scm.com) of
+SENAITE and all the dependent add-ons into the `src` directory.
+
+!!! note
+
+    Remember to run the migration steps via the [SENAITE Add-on controlpanel](http://localhost:8080/senaite/prefs_install_products_form) if upgrading an existing database!
+
+
 ### Run the contained tests
 
 The add-on ships with a testing infrastructure to run automated tests.
@@ -173,7 +192,7 @@ $ pip install -r documentation-requirements.txt
 
 - [mkdocs_material](https://squidfunk.github.io/mkdocs-material/getting-started)
   Documentation theme and additional and more.
-  
+
 
 ### Helpful Commands
 
