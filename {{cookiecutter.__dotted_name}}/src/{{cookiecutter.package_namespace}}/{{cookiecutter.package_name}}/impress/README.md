@@ -233,3 +233,4 @@ mode to avoid caching of the page templates.
 - [Using Zope Page Templates](https://zope.readthedocs.io/en/latest/zopebook/ZPT.html)
 - [ZOPE Component Architecture](https://zopecomponent.readthedocs.io/en/latest/narr.html)
 - [Ask questions on SENAITE Community Site](https://community.senaite.com)
+- [SENAITE Core Contribution Guide](https://github.com/senaite/senaite.core/blob/2.x/CONTRIBUTING.md)

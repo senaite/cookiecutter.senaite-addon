@@ -152,3 +152,4 @@ Please check out the official documentation page or the code repository for any 
 - [SENAITE JSON API Online Documentation](https://senaitejsonapi.readthedocs.io/en/latest)
 - [SENAITE JSON API GitHub Code Repository](https://github.com/senaite/senaite.jsonapi)
 - [Ask questions on SENAITE Community Site](https://community.senaite.com)
+- [SENAITE Core Contribution Guide](https://github.com/senaite/senaite.core/blob/2.x/CONTRIBUTING.md)
