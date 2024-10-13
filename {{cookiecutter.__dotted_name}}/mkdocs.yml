@@ -38,8 +38,9 @@ plugins:
 nav:
   - Home: README.md
   - Docs:
-    - Create JSON API endpoints: src/{{cookiecutter.package_namespace}}/{{cookiecutter.package_name}}/jsonapi/README.md
+    - Create JSON API Endpoints: src/{{cookiecutter.package_namespace}}/{{cookiecutter.package_name}}/jsonapi/README.md
     - Custom IMPRESS Reports: src/{{cookiecutter.package_namespace}}/{{cookiecutter.package_name}}/impress/README.md
-    - Translate SENAITE:  src/{{cookiecutter.package_namespace}}/{{cookiecutter.package_name}}/locales/README.md
+    - Custom View Components: src/{{cookiecutter.package_namespace}}/{{cookiecutter.package_name}}/browser/README.md
+    - Adding Multi language Support:  src/{{cookiecutter.package_namespace}}/{{cookiecutter.package_name}}/locales/README.md
   - License: LICENSE.md
   - Changes: CHANGES.md
