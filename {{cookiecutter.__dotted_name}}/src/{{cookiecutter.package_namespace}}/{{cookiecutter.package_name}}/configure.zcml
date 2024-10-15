@@ -20,7 +20,7 @@
   <!-- Default Profile -->
   <genericsetup:registerProfile
       name="default"
-      title="{{cookiecutter.__dotted_name}}"
+      title="{{cookiecutter.__dotted_name.upper()}}"
       description="Install {{cookiecutter.__dotted_name}}"
       directory="profiles/default"
       provides="Products.GenericSetup.interfaces.EXTENSION"/>
@@ -28,7 +28,7 @@
   <!-- Uninstall Profile -->
   <genericsetup:registerProfile
       name="uninstall"
-      title="{{cookiecutter.__dotted_name}}"
+      title="{{cookiecutter.__dotted_name.upper()}}"
       description="Uninstall {{cookiecutter.__dotted_name}}"
       directory="profiles/uninstall"
       provides="Products.GenericSetup.interfaces.EXTENSION"/>
@@ -36,7 +36,7 @@
   <!-- Setup handler -->
   <genericsetup:importStep
       name="{{cookiecutter.__dotted_name}}.install"
-      title="{{cookiecutter.__dotted_name}}: Run Setuphandler"
+      title="{{cookiecutter.__dotted_name.upper()}}: Run Setuphandler"
       description="Install {{cookiecutter.__dotted_name}}"
       handler="{{cookiecutter.__dotted_name}}.setuphandlers.install"/>
 
