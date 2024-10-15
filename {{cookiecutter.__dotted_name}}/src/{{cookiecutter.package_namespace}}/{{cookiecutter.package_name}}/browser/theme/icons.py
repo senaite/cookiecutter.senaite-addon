@@ -8,6 +8,9 @@ from senaite.core.browser.globals.interfaces import ISenaiteTheme
 from zope.component import adapts
 from zope.component import getUtility
 from zope.interface import implementer
+from zExceptions import NotFound
+
+from {{cookiecutter.__dotted_name}} import check_installed
 
 ICON_BASE_URL = "++plone++{{cookiecutter.__dotted_name}}.static/assets/icons"
 
@@ -20,11 +23,15 @@ class IconProvider(object):
         self.view = view
         self.context = context
 
+    @check_installed({})
     def icons(self):
         icons = {}
         static_dir = getUtility(
             IResourceDirectory, name=u"++plone++{{cookiecutter.__dotted_name}}.static")
-        icon_dir = static_dir["assets"]["icons"]
+        try:
+            icon_dir = static_dir["assets"]["icons"]
+        except NotFound:
+            return icons
         for icon in icon_dir.listDirectory():
             name, ext = os.path.splitext(icon)
             icons[name] = "{}/{}".format(ICON_BASE_URL, icon)
