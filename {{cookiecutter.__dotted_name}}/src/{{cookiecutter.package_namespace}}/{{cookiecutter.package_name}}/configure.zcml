@@ -12,8 +12,12 @@
             before the others. -->
   <i18n:registerTranslations directory="locales"/>
 
+  <!-- Custom permissions -->
+  <include package=".permissions"/>
+
   <!-- Package includes -->
   <include package=".browser" />
+  <include package=".content" />
   <include package=".impress"/>
   <include package=".jsonapi" />
 

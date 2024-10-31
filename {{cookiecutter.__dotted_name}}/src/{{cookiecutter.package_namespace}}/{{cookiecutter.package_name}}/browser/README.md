@@ -72,7 +72,7 @@ class MyView(BrowserView):
         return self.template()
 ```
 
-The template will be called in the `__call__` method and rendered directly into HTML by the server.
+The template will be called in the `__call__` method and rendered directly in HTML by the server.
 
 ``` xml title="myview.pt"
 <html xmlns="http://www.w3.org/1999/xhtml"
@@ -97,4 +97,42 @@ The template will be called in the `__call__` method and rendered directly into 
 </html>
 ```
 
+
 ## Viewlets
+
+A browser viewlet is implemented as a subclass of `plone.app.layout.viewlets.ViewletBase`:
+
+``` python title="footer.py"
+from plone.app.layout.viewlets.common import FooterViewlet as Base
+from Products.Five.browser.pagetemplatefile import ViewPageTemplateFile
+
+
+class FooterViewlet(Base):
+    index = ViewPageTemplateFile("templates/footer.pt")
+```
+
+The template will be called in the `__call__` method and rendered directly in HTML by the server.
+
+``` xml title="templates/footer.pt"
+<footer i18n:domain="senaite.core"
+        id="senaite-footer">
+
+  <div class="row">
+    <div class="col-md-12">
+      <hr/>
+      <!-- footer portlets -->
+      <div tal:on-error="nothing" tal:replace="structure view/render_footer_portlets" />
+      <div class="float-left">
+        {{cookiecutter.company_name}}
+        <abbr title="Copyright">&copy;</abbr> {{cookiecutter.__year}}
+      </div>
+      <div class="float-right">
+        <ul class="nav nav-pills">
+          <li><a class="nav-link" href="https://www.senaite.com" title="Visit the Website" target="_blank"><i class="fas fa-globe"></i></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+
+```

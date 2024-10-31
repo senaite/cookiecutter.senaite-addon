@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<configure
+    xmlns="http://namespaces.zope.org/zope"
+    xmlns:plone="http://namespaces.plone.org/plone"
+    xmlns:browser="http://namespaces.zope.org/browser">
+
+  <!-- Sample Schema Extender (AT) -->
+  <adapter
+      factory=".sample.SampleSchemaExtender"
+      name="sample-extender"
+      provides="archetypes.schemaextender.interfaces.ISchemaExtender"/>
+
+  <adapter
+      factory=".sample.SampleSchemaModifier"
+      name="sample-modifier"
+      provides="archetypes.schemaextender.interfaces.ISchemaModifier"/>
+
+  <!-- Sample Type Schema Extender (DX) -->
+  <plone:behavior
+      name="sampletype-extender"
+      title="Custom Sample Type Fields"
+      description="Add custom fields to the Sample Type Schema"
+      provides=".sampletype.ISampleTypeSchemaExtender"
+      factory=".sampletype.SampleTypeSchemaExtender"
+      for="senaite.core.interfaces.ISampleType" />
+
+
+</configure>

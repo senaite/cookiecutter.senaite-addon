@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<configure xmlns="http://namespaces.zope.org/zope"
+           i18n_domain="{{cookiecutter.__dotted_name}}">
+
+  <!-- Sample permissions -->
+  <permission id="{{cookiecutter.__dotted_name}}.permissions.FieldEditExtendedField" title="{{cookiecutter.__dotted_name}}: Field: Edit Extended Field"/>
+
+</configure>
