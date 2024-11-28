@@ -92,6 +92,7 @@ class SampleSchemaExtender(object):
         return original
 ```
 
+
 ## Extending DX based content types
 
 DX contents are based on [plone.dexterity](https://github.com/plone/plone.dexterity),
@@ -202,7 +203,6 @@ Registering a specific setuphandler in the root of the package that is executed 
       handler="{{cookiecutter.__dotted_name}}.setuphandlers.install"/>
 
 </configure>
-
 ```
 
 
