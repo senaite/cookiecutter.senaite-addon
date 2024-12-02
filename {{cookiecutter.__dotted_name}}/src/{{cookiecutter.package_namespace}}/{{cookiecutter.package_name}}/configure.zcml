@@ -20,6 +20,7 @@
   <include package=".content" />
   <include package=".impress"/>
   <include package=".jsonapi" />
+  <include package=".listing" />
 
   <!-- Default Profile -->
   <genericsetup:registerProfile

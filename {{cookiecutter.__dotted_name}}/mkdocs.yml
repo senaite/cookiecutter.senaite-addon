@@ -42,6 +42,7 @@ nav:
     - Custom IMPRESS Reports: src/{{cookiecutter.package_namespace}}/{{cookiecutter.package_name}}/impress/README.md
     - Custom View Components: src/{{cookiecutter.package_namespace}}/{{cookiecutter.package_name}}/browser/README.md
     - Custom Content Fields: src/{{cookiecutter.package_namespace}}/{{cookiecutter.package_name}}/content/README.md
+    - Custom Table Columns: src/{{cookiecutter.package_namespace}}/{{cookiecutter.package_name}}/listing/README.md
     - Adding Multi language Support:  src/{{cookiecutter.package_namespace}}/{{cookiecutter.package_name}}/locales/README.md
   - License: LICENSE.md
   - Changes: CHANGES.md

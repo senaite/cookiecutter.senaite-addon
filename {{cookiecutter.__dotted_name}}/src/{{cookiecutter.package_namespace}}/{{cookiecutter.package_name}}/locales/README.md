@@ -86,5 +86,5 @@ This can be achieved over the [Transifex](https://www.transifex.com) platform, b
 
 - [SENAITE Transifex Project](https://app.transifex.com/senaite/)
 - [SENAITE Core Transifex Dashboard](https://app.transifex.com/senaite/senaite-core/dashboard)
-- [Ask questions on SENAITE Community Site](https://community.senaite.com)
+- [Ask questions on SENAITE Community Site](https://community.senaite.org)
 - [SENAITE Core Contribution Guide](https://github.com/senaite/senaite.core/blob/2.x/CONTRIBUTING.md)
