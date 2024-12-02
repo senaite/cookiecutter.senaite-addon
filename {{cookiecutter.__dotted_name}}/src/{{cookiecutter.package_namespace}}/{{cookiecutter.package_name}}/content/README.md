@@ -266,5 +266,5 @@ Please check out the official documentation page or the code repository for any 
 - [Archetypes Schemaextender](https://github.com/plone/archetypes.schemaextender/tree/master?tab=readme-ov-file#introduction)
 - [Dexterity Behaviors](https://github.com/plone/plone.behavior?tab=readme-ov-file#plonebehavior)
 - [SENAITE CORE GitHub Code Repository](https://github.com/senaite/senaite.core)
-- [Ask questions on SENAITE Community Site](https://community.senaite.com)
+- [Ask questions on SENAITE Community Site](https://community.senaite.org)
 - [SENAITE Core Contribution Guide](https://github.com/senaite/senaite.core/blob/2.x/CONTRIBUTING.md)
