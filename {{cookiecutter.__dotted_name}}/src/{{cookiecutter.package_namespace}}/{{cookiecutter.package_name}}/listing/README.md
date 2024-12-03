@@ -9,7 +9,7 @@ This guide explains how you can extend listing tables with custom columns using 
 Listing tables in SENAITE inherit from [senaite.app.listing.view.ListingView](https://github.com/senaite/senaite.app.listing/blob/2.x/src/senaite/app/listing/view.py) and allow modification by subscriber adapters.
 
 
-To extend custom columns to a specific view in SENAITE, the listing view and underlying context need to be adapted to `ILisitngViewAdapter`:
+To extend custom columns of a specific listing view in SENAITE, the extended view and the underlying context need to be adapted to `ILisitngViewAdapter`:
 
 ``` xml title="configure.zcml"
 <configure
@@ -30,8 +30,11 @@ To extend custom columns to a specific view in SENAITE, the listing view and und
 - `provides`: The interface the adapter provides
 - `factory`: Defines the factory class responsible to create the adapter
 
+!!! tip
 
-The additional columns depending on the WF state can be injected in the adapters' `before_render` method and populated in `folder_item`:
+    Please read the [subscriber ZCML directive](https://zopecomponent.readthedocs.io/en/latest/zcml.html#subscriber) for more details.
+
+The additional columns depending on the workflow state can be injected in the adapters' `before_render` method and populated in `folder_item`:
 
 
 ``` python title="sample_listing.py"
@@ -80,7 +83,7 @@ class SampleListingViewAdapter(object):
     The methods `before_render` and `folder_item` are the only ones called by the listing view
 
 
-!!! note
+!!! important
 
     Please restart your SENAITE instance in order for the changes to take effect
 

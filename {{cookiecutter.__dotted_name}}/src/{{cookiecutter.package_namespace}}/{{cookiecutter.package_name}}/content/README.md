@@ -37,6 +37,10 @@ Custom fields for AT based contents such as `Analysis`, `AnalysisRequest`, `Clie
 - `name`: The adapter name for the schema extender
 - `provides`: The interface the adapter provides
 
+!!! tip
+
+    Please read the [adapter ZCML directive](https://zopecomponent.readthedocs.io/en/latest/zcml.html#adapter) for more details.
+
 ``` python title="sample.py"
 from archetypes.schemaextender.field import ExtensionField
 from archetypes.schemaextender.interfaces import IBrowserLayerAwareExtender

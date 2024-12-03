@@ -199,7 +199,7 @@ $ buildout -c development.cfg
 This will checkout the source distributions via [Git](https://git-scm.com) of
 SENAITE and all the dependent add-ons into the `src` directory.
 
-!!! note
+!!! important
 
     Remember to run the migration steps via the [SENAITE Add-on controlpanel](http://localhost:8080/senaite/prefs_install_products_form) if upgrading an existing database!
 
