@@ -38,10 +38,12 @@ Custom fields for AT based contents such as `Analysis`, `AnalysisRequest`, `Clie
 - `provides`: The interface the adapter provides
 
 ``` python title="sample.py"
+from archetypes.schemaextender.field import ExtensionField
 from archetypes.schemaextender.interfaces import IBrowserLayerAwareExtender
 from archetypes.schemaextender.interfaces import IOrderableSchemaExtender
 from archetypes.schemaextender.interfaces import ISchemaExtender
 from bika.lims.interfaces import IAnalysisRequest
+from Products.Archetypes.public import StringField
 from Products.Archetypes.atapi import StringWidget
 from Products.CMFCore.permissions import View
 from zope.component import adapts
@@ -51,6 +53,11 @@ from {{cookiecutter.__dotted_name}} import messageFactory as _
 from {{cookiecutter.__dotted_name}}.content import ExtStringField
 from {{cookiecutter.__dotted_name}}.interfaces import {{cookiecutter.__layer_iface}}
 from {{cookiecutter.__dotted_name}}.permissions import EditExtendedField
+
+
+class ExtStringField(ExtensionField, StringField):
+    """A general purpose extended string field
+    """
 
 
 class SampleSchemaExtender(object):
