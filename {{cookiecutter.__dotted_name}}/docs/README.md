@@ -32,7 +32,7 @@ It's simple, unobtrusive, and follows the UNIX tradition of single-purpose tools
     This step requires manual installation of the following packages:
     
     ```
-    sudo apt install git build-essential libbz2-dev  zlib1g-dev  libssl-dev libsqlite3-dev libffi-dev uuid-dev libnss3-dev libgdbm-dev libgdbm-compat-dev libncursesw5-dev liblzma-dev libreadline-dev
+    sudo apt install git build-essential libbz2-dev zlib1g-dev libssl-dev libsqlite3-dev libffi-dev uuid-dev libnss3-dev libgdbm-dev libgdbm-compat-dev libncursesw5-dev liblzma-dev libreadline-dev
     ```
 
 Install pyenv via the [official installer script](https://github.com/pyenv/pyenv?tab=readme-ov-file#a-getting-pyenv):
