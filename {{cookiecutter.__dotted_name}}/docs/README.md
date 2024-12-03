@@ -7,18 +7,17 @@
 
 The following steps will guide you through the installation procedure on a [Debian](https://www.debian.org/) server system.
 
-However, [SENAITE](https://www.senaite.com) also runs on other distributions like e.g. [Ubuntu](https://ubuntu.com), [SUSE](https://www.suse.com/) etc. and other unix and unix like systems, such as [FreeBSD](https://www.freebsd.org/) and  [MacOS](https://de.wikipedia.org/wiki/MacOS).
+However, [SENAITE](https://www.senaite.com) also runs on other distributions such as. [Ubuntu](https://ubuntu.com), [SUSE](https://www.suse.com/), etc. and other Unix and Unix-like systems such as [FreeBSD](https://www.freebsd.org/) and  [MacOS](https://de.wikipedia.org/wiki/MacOS).
 
 !!! tip
 
-    Use a virtualization environment, such as [VirtualBox](https://www.virtualbox.org) or [VMWare](https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion) to locally install a dedicated Debian VM for your installation.
+    Use a virtualization environment such as [VirtualBox](https://www.virtualbox.org) or [VMWare](https://www.vmware.com/products/desktop-hypervisor/workstation-and-fusion) to locally install a dedicated Debian VM.
 
 
 ### Install a Python 2.x interpreter
 
 SENAITE 2.x still requires [Python 2.7](https://docs.python.org/2/index.html)!
-Therefore, if you no longer have Python 2.7 on your computer, you should install it using
-[pyenv](https://github.com/pyenv/pyenv#readme).
+If you no longer have Python 2.7 on your computer, you should therefore install it with [pyenv](https://github.com/pyenv/pyenv#readme).
 
 Also read [this upgrade guide](https://github.com/senaite/senaite.core/blob/2.x/P8_UPGRADE_GUIDE.md) for our further plans to make SENAITE 3.x fully compatible with Python 3.
 
@@ -82,22 +81,23 @@ pyenv install 2.7.18
 
 ### Prepare a Python 2.x virtual environemnt
 
-Prepare a Python 2.7 [virtualenv](https://virtualenv.pypa.io/en/latest):
+Prepare a Python 2.7 [virtualenv](https://virtualenv.pypa.io/en/latest) using the [pyenv-virtualenv](https://github.com/pyenv/pyenv-virtualenv) plugin:
+
 
 ``` shell
-$ virtualenv python2.7
+$ pyenv virtualenv 2.7.18 python2.7-senaite
 ```
 
 Activate the virtual environment:
 
 ``` shell
-$ source python2.7/bin/activate
+$ pyenv activate python2.7-senaite
 
 $ python -V
 Python 2.7.18
 
 $ which python
-./python2.7/bin/python
+/home/senaite/.pyenv/shims/python
 ```
 
 
