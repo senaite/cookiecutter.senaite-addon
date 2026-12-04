@@ -39,14 +39,12 @@ The `{{cookiecutter.__dotted_name}}.impress` package contains the following cont
 SENAITE allows to register custom reports from an external package without the
 need to change the core codebase.
 
-!!! info
+> [!NOTE]
+> The current package ships already with a boilerplate for a multi- and a single report in the `reports` folder.
 
-    The current package ships already with a boilerplate for a multi- and a single report in the `reports` folder.
 
-
-!!! note
-
-    Remember to activate your custom reports via the [SENAITE Impress Controlpanel](http://localhost:8080/senaite/@@impress-controlpanel) after you installed this packgage in the [SENAITE Add-on Controlpanel](http://localhost:8080/senaite/prefs_install_products_form)
+> [!NOTE]
+> Remember to activate your custom reports via the [SENAITE Impress Controlpanel](http://localhost:8080/senaite/@@impress-controlpanel) after you installed this packgage in the [SENAITE Add-on Controlpanel](http://localhost:8080/senaite/prefs_install_products_form)
 
 
 ## Single vs. Multi Reports
@@ -87,7 +85,9 @@ language and act as the "View" in an [Model–view–controller (MVC)](https://e
 
 Each report is divided into multiple sections that are located in the
 `templates` folder, e.g. `templates/header.pt`, `templates/summary.pt`,
-`templates/footer.pt` etc.:
+`templates/footer.pt` etc. The templates are copies of the ones in
+SENAITE IMPRESS 2.x; the results section renders the summary of each
+sample itself:
 
 
 ``` xml
@@ -111,10 +111,7 @@ Each report is divided into multiple sections that are located in the
   <!-- REPORT ALERTS -->
   <tal:t replace="structure python:view.render_alerts(context, **options)" />
 
-  <!-- REPORT SUMMARY -->
-  <tal:t replace="structure python:view.render_summary(context, **options)" />
-
-  <!-- REPORT RESULTS -->
+  <!-- REPORT RESULTS (including the summary of each sample) -->
   <tal:t replace="structure python:view.render_results(context, **options)" />
 
   <!-- RESULTS INTERPRETATION -->
@@ -126,11 +123,11 @@ Each report is divided into multiple sections that are located in the
   <!-- REPORT ATTACHMENTS -->
   <tal:t replace="structure python:view.render_attachments(context, **options)" />
 
+  <!-- REPORT LEGEND AND STATEMENTS -->
+  <tal:t replace="structure python:view.render_discreeter(context, **options)" />
+
   <!-- REPORT SIGNATURES -->
   <tal:t replace="structure python:view.render_signatures(context, **options)" />
-
-  <!-- REPORT DISCREETER -->
-  <tal:t replace="structure python:view.render_discreeter(context, **options)" />
 
   <!-- REPORT FOOTER -->
   <tal:t replace="structure python:view.render_footer(context, **options)" />
@@ -162,7 +159,7 @@ They are located in the `reportview` module and are registered as [Multi Adpater
 
   <!-- Context aware report controller for Single Reports -->
   <adapter
-      for="* * {{cookiecutter.__layer_iface_import}}"
+      for="* * {{cookiecutter.__dotted_name}}.interfaces.{{cookiecutter.__layer_iface}}"
       name="AnalysisRequest"
       factory=".reportview.SingleReportView"
       provides="senaite.impress.interfaces.IReportView"
@@ -170,7 +167,7 @@ They are located in the `reportview` module and are registered as [Multi Adpater
 
   <!-- Context aware report controller for Multi Reports -->
   <adapter
-      for="* * {{cookiecutter.__layer_iface_import}}"
+      for="* * {{cookiecutter.__dotted_name}}.interfaces.{{cookiecutter.__layer_iface}}"
       name="AnalysisRequest"
       factory=".reportview.MultiReportView"
       provides="senaite.impress.interfaces.IMultiReportView"

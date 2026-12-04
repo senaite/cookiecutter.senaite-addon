@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
 import logging
+from functools import wraps
 
 from bika.lims.api import get_request
 from zope.i18nmessageid import MessageFactory
@@ -28,6 +29,7 @@ def check_installed(default_return):
     :param default_return: value to return if not installed
     """
     def is_installed_decorator(func):
+        @wraps(func)
         def wrapper(*args, **kwargs):
             if not is_installed():
                 return default_return
@@ -39,4 +41,4 @@ def check_installed(default_return):
 def initialize(context):
     """Initializer called when used as a Zope 2 product
     """
-    logger.info("*** Initializing {{cookiecutter.package_namespace.upper()}}.{{cookiecutter.package_name.upper()}} package ***")
+    logger.info("*** Initializing {{cookiecutter.__dotted_name.upper()}} package ***")

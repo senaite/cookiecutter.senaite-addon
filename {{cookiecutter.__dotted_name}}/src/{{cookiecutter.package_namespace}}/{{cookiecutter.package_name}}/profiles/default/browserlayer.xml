@@ -4,6 +4,6 @@
   <!-- Register Browser Layer -->
   <layer
       name="{{cookiecutter.__dotted_name}}"
-      interface="{{cookiecutter.__layer_iface_import}}"/>
+      interface="{{cookiecutter.__dotted_name}}.interfaces.{{cookiecutter.__layer_iface}}"/>
 
 </layers>

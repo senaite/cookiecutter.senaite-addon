@@ -30,43 +30,41 @@ locales
 │       ├── plone.po
 │       ├── senaite.core-override.po
 │       ├── senaite.core.po
-│       └── senaite.starter.po
-├── senaite.starter-manual.pot
-└── senaite.starter.pot
+│       └── {{cookiecutter.__dotted_name}}.po
+├── {{cookiecutter.__dotted_name}}-manual.pot
+└── {{cookiecutter.__dotted_name}}.pot
 ```
 
-!!! note
+> [!NOTE]
+> The `senaite-core-override.po` and `plone-override.po` translations files are always merged *after* the original translation files of these domains get copied from the codebase.
+> This preserves your custom translations.
+>
+> Example:
+>
+> If you would like to have the "Clients" folder renamed into "Projects", you would add this into your `senaite.core-override.po`:
+> ```po
+> msgid "Clients"
+> msgstr "Projects"
+> ```
+>
+> Running the `update_translations` script again copies the changed translation string into `senaite.core-override.po`.
 
-    The `senaite-core-override.po` and `plone-override.po` translations files are always merged *after* the original translation files of these domains get copied from the codebase.
-    This preserves your custom translations.
 
-    Example:
+> [!TIP]
+> If you need another language to translate, e.g. German (`de`), you can simply recursively copy the `en` folder structure to `de`. Make sure the containing `*.po` files are empty and run the `update_translations` script again:
+>
+> ```shell
+> $ cd src/{{cookiecutter.package_namespace}}/{{cookiecutter.package_name}}/locales
+> $ cp -r en de
+> $ for f in $(find de -name "*.po"); do
+> \   echo "" > $f
+> \ done
+> $ cd ../../../..
+> $ bin/update_translations
+> ```
 
-    If you would like to have the "Clients" folder renamed into "Projects", you would add this into your `senaite.core-override.po`:
-    ```po
-    msgid "Clients"
-    msgstr "Projects"
-    ```
-
-    Running the `update_translations` script again copies the changed translation string into `senaite.core-override.po`.
-
-
-!!! tip
-
-    If you need another language to translate, e.g. German (`de`), you can simply recursively copy the `en` folder structure to `de`. Make sure the containing `*.po` files are empty and run the `update_translations` script again:
-
-    ```shell
-    $ cd src/{{cookiecutter.package_namespace}}/{{cookiecutter.package_name}}/locales
-    $ cp -r en de
-    $ for f in $(find de -name "*.po"); do
-    \   echo "" > $f
-    \ done
-    $ cd ../../../..
-    $ bin/update_translations
-    ```
-
-!!! tip
-    You can use [POEDIT](https://poedit.net/) to edit the `*.po` files in the correct format.
+> [!TIP]
+> You can use [POEDIT](https://poedit.net/) to edit the `*.po` files in the correct format.
 
 
 ## Contribute translations to SENAITE

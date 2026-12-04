@@ -19,7 +19,7 @@ setup(
     version=version,
     description="{{cookiecutter.short_description}}",
     long_description=long_description,
-    long_description_content_type='text/markdown',
+    long_description_content_type="text/markdown",
     classifiers=[
         "Framework :: Plone",
         "Framework :: Zope2",
@@ -30,7 +30,7 @@ setup(
     keywords=["senaite", "lims"],
     author="{{cookiecutter.author_name}}",
     author_email="{{cookiecutter.author_email}}",
-    url="{{cookiecutter.__gh_slug}}",
+    url="https://github.com/{{cookiecutter.__gh_slug}}",
     license="{{cookiecutter.license}}",
     packages=find_packages("src"),
     package_dir={"": "src"},
@@ -43,10 +43,7 @@ setup(
     ],
     extras_require={
         "test": [
-            "Products.PloneTestCase",
-            "Products.SecureMailHost",
             "plone.app.testing",
-            "unittest2",
         ]
     },
     entry_points="""

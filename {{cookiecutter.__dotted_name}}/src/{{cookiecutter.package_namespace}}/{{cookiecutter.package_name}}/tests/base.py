@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 
 import json
+import unittest
 
 import transaction
-import unittest2 as unittest
 from plone.app.testing import PLONE_FIXTURE
 from plone.app.testing import TEST_USER_ID
 from plone.app.testing import TEST_USER_NAME
@@ -11,11 +11,10 @@ from plone.app.testing import TEST_USER_PASSWORD
 from plone.app.testing import FunctionalTesting
 from plone.app.testing import PloneSandboxLayer
 from plone.app.testing import applyProfile
-from plone.app.testing import quickInstallProduct
 from plone.app.testing import setRoles
 from plone.testing import zope
+from plone.testing.zope import Browser
 from senaite.jsonapi.v1 import BASE_URL as JSONAPI_BASE_URL
-from plone.testing.z2 import Browser
 
 
 class SimpleTestLayer(PloneSandboxLayer):
@@ -53,7 +52,10 @@ class SimpleTestLayer(PloneSandboxLayer):
         zope.installProduct(app, "senaite.core")
         zope.installProduct(app, "senaite.impress")
         zope.installProduct(app, "plone.jsonapi.core")
-        zope.installProduct(app, "senaite.jsonapi")
+        # NOTE: senaite.jsonapi is not a Zope 2 product. It has no
+        # five:registerPackage directive and no initialize(), so
+        # installProduct would only print "Could not install product
+        # senaite.jsonapi". Loading its ZCML above is all it needs.
         zope.installProduct(app, "{{cookiecutter.__dotted_name}}")
 
     def setUpPloneSite(self, portal):
@@ -62,8 +64,6 @@ class SimpleTestLayer(PloneSandboxLayer):
         # Apply profiles
         applyProfile(portal, "senaite.core:default")
         applyProfile(portal, "{{cookiecutter.__dotted_name}}:default")
-
-        quickInstallProduct(portal, "{{cookiecutter.__dotted_name}}", reinstall=True)
         transaction.commit()
 
 

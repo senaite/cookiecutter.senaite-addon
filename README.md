@@ -50,3 +50,29 @@ You can use the [`--no-input`](https://cookiecutter.readthedocs.io/en/latest/cli
 
 You can use the options [`--replay`](https://cookiecutter.readthedocs.io/en/latest/cli_options.html#cmdoption-cookiecutter-replay) and [`--replay-file`](https://cookiecutter.readthedocs.io/en/latest/cli_options.html#cmdoption-cookiecutter-replay-file) to not prompt for parameters and only use information entered previously or from a specified file.
 See [Replay Project Generation](https://cookiecutter.readthedocs.io/en/latest/advanced/replay.html) in the cookiecutter documentation for more information.
+
+
+## Keeping the template in sync with senaite.starter
+
+The template is generated from [senaite.starter](https://github.com/senaite/senaite.starter),
+the reference add-on: the same package with its names replaced by
+cookiecutter variables. Change the starter, not the template, and then
+regenerate the template from a checkout of the starter:
+
+``` shell
+$ bin/sync-from-starter ../senaite.starter
+```
+
+The script takes over every file git tracks in the starter, puts the
+variables in and removes template files the starter no longer has. The
+template keeps its own `docs/CHANGES.md`. Lines that still name the starter
+after the replacement are reported.
+
+To verify the template, render it with the default values and compare it
+with the starter:
+
+``` shell
+$ bin/sync-from-starter --check ../senaite.starter
+```
+
+It lists the files that differ and exits non-zero if there are any.
