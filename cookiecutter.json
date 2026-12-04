@@ -8,7 +8,7 @@
     "author_name": "Ramon Bartl",
     "author_email": "rb@ridingbytes.com",
     "company_name": "RIDING BYTES GmbH",
-    "github_username": "ridingbytes",
+    "github_username": "senaite",
     "__dotted_name": "{{cookiecutter.package_namespace}}.{{cookiecutter.package_name}}",
     "__gh_slug": "{{cookiecutter.github_username }}/{{cookiecutter.__dotted_name}}",
     "__layer_iface": "I{{cookiecutter.package_namespace.capitalize()}}{{cookiecutter.package_name.capitalize()}}",

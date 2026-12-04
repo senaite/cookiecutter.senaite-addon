@@ -7,7 +7,9 @@ The `browser` package holds all browser views and other UI related view componen
 
 A browser view is implemented as a subclass of `Products.Five.browser.BrowserView`:
 
-``` python title="myview.py"
+`myview.py`:
+
+``` python
 from Products.Five.browser import BrowserView
 
 class MyView(BrowserView):
@@ -23,13 +25,15 @@ class MyView(BrowserView):
 
 Afterwards, it must be registered as a callable endpoint for a specific context in the `configure.zcml`:
 
-``` xml title="configure.zcml"
+`configure.zcml`:
+
+``` xml
   <browser:page
       for="*"
       name="myview"
       class=".myview.MyView"
       permission="zope2.View"
-      layer="{{cookiecutter.__layer_iface_import}}"
+      layer="{{cookiecutter.__dotted_name}}.interfaces.{{cookiecutter.__layer_iface}}"
       />
 ```
 
@@ -56,7 +60,9 @@ SENAITE site, e.g. the content area.
 
 So let us change the view class to render a page template instead:
 
-``` python title="myview.py"
+`myview.py`:
+
+``` python
 from Products.Five.browser import BrowserView
 from Products.Five.browser.pagetemplatefile import ViewPageTemplateFile
 
@@ -74,7 +80,9 @@ class MyView(BrowserView):
 
 The template will be called in the `__call__` method and rendered directly in HTML by the server.
 
-``` xml title="myview.pt"
+`myview.pt`:
+
+``` xml
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:tal="http://xml.zope.org/namespaces/tal"
       xmlns:metal="http://xml.zope.org/namespaces/metal"
@@ -100,39 +108,56 @@ The template will be called in the `__call__` method and rendered directly in HT
 
 ## Viewlets
 
-A browser viewlet is implemented as a subclass of `plone.app.layout.viewlets.ViewletBase`:
+A browser viewlet is implemented as a subclass of `plone.app.layout.viewlets.ViewletBase`.
+The footer viewlet of this package shows the name of the laboratory from the
+setup, linked to its web address when one is set, and the SENAITE links:
 
-``` python title="footer.py"
-from plone.app.layout.viewlets.common import FooterViewlet as Base
-from Products.Five.browser.pagetemplatefile import ViewPageTemplateFile
+`footer.py`:
 
-
+``` python
 class FooterViewlet(Base):
     index = ViewPageTemplateFile("templates/footer.pt")
+
+    def update(self):
+        super(FooterViewlet, self).update()
+        laboratory = get_laboratory()
+        self.lab_name = get_lab_name(laboratory)
+        self.lab_url = get_lab_url(laboratory)
+        self.links = LINKS
 ```
 
-The template will be called in the `__call__` method and rendered directly in HTML by the server.
+`get_laboratory` looks in the `setup` folder first, where the laboratory lives
+since SENAITE 2.7, and falls back to `bika_setup`. Without a laboratory name
+the footer shows the site title. `LINKS` holds the icon links on the right.
 
-``` xml title="templates/footer.pt"
-<footer i18n:domain="senaite.core"
-        id="senaite-footer">
+The template will be called in the `__call__` method and rendered directly in
+HTML by the server. Its styles sit in a `<style>` block at the top of the
+template, so the footer needs no extra resource registration:
 
-  <div class="row">
-    <div class="col-md-12">
-      <hr/>
-      <!-- footer portlets -->
-      <div tal:on-error="nothing" tal:replace="structure view/render_footer_portlets" />
-      <div class="float-left">
-        {{cookiecutter.company_name}}
-        <abbr title="Copyright">&copy;</abbr> {{cookiecutter.__year}}
-      </div>
-      <div class="float-right">
-        <ul class="nav nav-pills">
-          <li><a class="nav-link" href="https://www.senaite.com" title="Visit the Website" target="_blank"><i class="fas fa-globe"></i></a></li>
-        </ul>
-      </div>
-    </div>
+`templates/footer.pt`:
+
+``` xml
+<div class="site-footer">
+  <div class="copyright">
+    <abbr title="Copyright">&copy;</abbr>
+    <span tal:replace="view/year">2026</span>
+    <a class="lab-name"
+       tal:condition="view/lab_url"
+       tal:attributes="href view/lab_url"
+       tal:content="view/lab_name">Laboratory</a>
+    <span class="lab-name"
+          tal:condition="not:view/lab_url"
+          tal:content="view/lab_name">Laboratory</span>
   </div>
-</footer>
-
+  <div class="powered-by">
+    <span>Powered by <a href="https://www.senaite.com">SENAITE LIMS</a></span>
+    <ul>
+      <li tal:repeat="link view/links">
+        <a tal:attributes="href link/url; title link/title">
+          <i tal:attributes="class link/icon"></i>
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>
 ```

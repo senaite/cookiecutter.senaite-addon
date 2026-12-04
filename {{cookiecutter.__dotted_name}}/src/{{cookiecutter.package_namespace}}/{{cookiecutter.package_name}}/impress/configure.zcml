@@ -7,7 +7,7 @@
 
   <!-- Context aware report controller for Single Reports -->
   <adapter
-      for="* * {{cookiecutter.__layer_iface_import}}"
+      for="* * {{cookiecutter.__dotted_name}}.interfaces.{{cookiecutter.__layer_iface}}"
       name="AnalysisRequest"
       factory=".reportview.SingleReportView"
       provides="senaite.impress.interfaces.IReportView"
@@ -15,7 +15,7 @@
 
   <!-- Context aware report controller for Multi Reports -->
   <adapter
-      for="* * {{cookiecutter.__layer_iface_import}}"
+      for="* * {{cookiecutter.__dotted_name}}.interfaces.{{cookiecutter.__layer_iface}}"
       name="AnalysisRequest"
       factory=".reportview.MultiReportView"
       provides="senaite.impress.interfaces.IMultiReportView"

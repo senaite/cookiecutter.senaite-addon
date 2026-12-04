@@ -1,11 +1,20 @@
 # -*- coding: utf-8 -*-
 
+import unittest
+
+from bika.lims import api
+from plone.behavior.interfaces import IBehavior
 from Products.CMFPlone.utils import get_installer
 from senaite.impress.interfaces import ITemplateFinder
 from zope.component import getUtility
+from zope.component import queryUtility
 
+from {{cookiecutter.__dotted_name}}.content.sampletype import ISampleTypeSchemaExtender
 from {{cookiecutter.__dotted_name}}.tests.base import SimpleTestCase
 from {{cookiecutter.__dotted_name}}.interfaces import {{cookiecutter.__layer_iface}}
+from {{cookiecutter.__dotted_name}}.jsonapi.version import get_version
+
+BEHAVIOR_ID = ISampleTypeSchemaExtender.__identifier__
 
 
 class TestSetup(SimpleTestCase):
@@ -27,15 +36,21 @@ class TestSetup(SimpleTestCase):
                 record = resource
         self.assertTrue(len(record.get("contents", [])) > 0)
 
+    def test_sampletype_behavior_registered(self):
+        behavior = queryUtility(IBehavior, name=BEHAVIOR_ID)
+        self.assertIsNotNone(behavior)
+
+    def test_sampletype_behavior_assigned(self):
+        fti = api.get_tool("portal_types").get("SampleType")
+        self.assertIn(BEHAVIOR_ID, fti.behaviors)
+
     def test_jsonapi_registered(self):
         endpoint = "{{cookiecutter.__dotted_name}}/version"
         response = self.get_json(endpoint)
-        self.assertEquals(response.get("version"), "{{cookiecutter.version}}")
+        self.assertEqual(response.get("version"), get_version())
 
 
 def test_suite():
-    from unittest import TestSuite
-    from unittest import makeSuite
-    suite = TestSuite()
-    suite.addTest(makeSuite(TestSetup))
+    suite = unittest.TestSuite()
+    suite.addTest(unittest.makeSuite(TestSetup))
     return suite

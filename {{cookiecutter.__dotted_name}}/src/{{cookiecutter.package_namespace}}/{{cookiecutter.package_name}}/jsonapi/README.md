@@ -19,13 +19,15 @@ The `{{cookiecutter.__dotted_name}}.jsonapi` package contains the following cont
 
 ## Version Route
 
-The custom version route returns the `version`, `date`, `license` and
-`copyright` of your custom JSON API:
+The custom version route returns the `version`, `license` and
+`copyright` of your custom JSON API. The version is the one of the
+installed package, so it follows `setup.py`:
 
 ``` python
+>>> from {{cookiecutter.__dotted_name}}.jsonapi.version import get_version
 >>> response = self.get_json("{{cookiecutter.__dotted_name}}/version")
->>> response.get("version")
-u'{{cookiecutter.version}}'
+>>> response.get("version") == get_version()
+True
 
 ```
 
@@ -35,11 +37,10 @@ u'{{cookiecutter.version}}'
 Endpoints can be implemented as functions that take the parameters `context` and
 `request` and are decorated with the `@add_route` decorator.
 
-!!! info
-
-    You need to import your new route to hook your custom endpoint into the
-    SENAITE JSON API! Please check the `__init__.py` module on how this was done
-    for the `version` route.
+> [!NOTE]
+> You need to import your new route to hook your custom endpoint into the
+> SENAITE JSON API! Please check the `__init__.py` module on how this was done
+> for the `version` route.
 
 
 ### Custom JSON API route to fetch all samples belonging to a Client
